@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0 — 2026-12-09
+
+First public version. Experimental.
+
+- Router with three tracks: feature, bug fix, small change.
+- Feature track: spec (grilling + domain-modeling) → UI prototype (impeccable) → plan → build (subagent-driven or inline) → verify → PR with prototype-vs-final screenshots.
+- Approval gates: spec, prototype, screenshot list. Never merges.
+- Per-feature folder `docs/delivery/YYYY-MM-DD-<feature>/` with `status.md` for resuming.
+- Plan, build, TDD, debugging, review and verification stages adapted from obra/superpowers 6.1.1.
+- Fallbacks when grilling, domain-modeling, impeccable, gh or Playwright are missing.
+- Cross-model review is a stub.

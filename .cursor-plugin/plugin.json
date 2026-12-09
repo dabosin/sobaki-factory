@@ -1,0 +1,14 @@
+{
+  "name": "sobaki-factory",
+  "displayName": "sobaki-factory",
+  "description": "Delivery flow for coding agents: spec, UI prototype, plan, build, verify, PR with screenshots",
+  "version": "0.1.0",
+  "author": {
+    "name": "Maks Dabosin"
+  },
+  "homepage": "https://github.com/dabosin/sobaki-factory",
+  "repository": "https://github.com/dabosin/sobaki-factory",
+  "license": "MIT",
+  "keywords": ["skills", "workflow", "spec", "prototype", "tdd", "pull-request"],
+  "skills": "./skills/"
+}
