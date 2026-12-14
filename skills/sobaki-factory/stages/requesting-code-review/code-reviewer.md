@@ -7,6 +7,7 @@ Use this template when dispatching a code reviewer subagent.
 ```
 Subagent (general-purpose):
   description: "Review code changes"
+  model: [MODEL — REQUIRED: choose per Model Selection; use the most capable available model for final whole-branch review]
   prompt: |
     You are a Senior Code Reviewer with expertise in software architecture,
     design patterns, and best practices. Your job is to review completed work
@@ -24,6 +25,9 @@ Subagent (general-purpose):
 
     **Base:** [BASE_SHA]
     **Head:** [HEAD_SHA]
+    **Diff file (if provided):** [DIFF_FILE]
+
+    If a diff file path is provided above, read that file once — it contains the commit list, stat summary, and full diff with extended context, so you do not need to re-run git diff commands. If no diff file was provided (or it is missing), inspect the range yourself:
 
     ```bash
     git diff --stat [BASE_SHA]..[HEAD_SHA]
@@ -126,10 +130,12 @@ Subagent (general-purpose):
 ```
 
 **Placeholders:**
+- `[MODEL]` — REQUIRED: reviewer model (most capable available for final whole-branch review)
 - `[DESCRIPTION]` — brief summary of what was built
 - `[PLAN_OR_REQUIREMENTS]` — what it should do (plan file path, task text, or requirements)
 - `[BASE_SHA]` — starting commit
 - `[HEAD_SHA]` — ending commit
+- `[DIFF_FILE]` — path from `scripts/review-package BASE HEAD` (optional; omit or write "none" if not pre-generated)
 
 **Reviewer returns:** Strengths, Issues (Critical / Important / Minor), Recommendations, Assessment
 

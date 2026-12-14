@@ -36,10 +36,12 @@ HEAD_SHA=$(git rev-parse HEAD)
 Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
 
 **Placeholders:**
-- `{DESCRIPTION}` - Brief summary of what you built
-- `{PLAN_OR_REQUIREMENTS}` - What it should do
-- `{BASE_SHA}` - Starting commit
-- `{HEAD_SHA}` - Ending commit
+- `[MODEL]` - Required: reviewer model (most capable available for final whole-branch review)
+- `[DESCRIPTION]` - Brief summary of what you built
+- `[PLAN_OR_REQUIREMENTS]` - What it should do
+- `[BASE_SHA]` - Starting commit
+- `[HEAD_SHA]` - Ending commit
+- `[DIFF_FILE]` - Optional path from `scripts/review-package` (recommended so the reviewer reads one file instead of re-running git diff)
 
 **3. Act on feedback:**
 - Fix Critical issues immediately

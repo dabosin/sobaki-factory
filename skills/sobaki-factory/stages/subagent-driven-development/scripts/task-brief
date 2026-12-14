@@ -16,6 +16,12 @@ fi
 plan=$1
 n=$2
 [ -f "$plan" ] || { echo "no such plan file: $plan" >&2; exit 2; }
+case "$n" in
+  ''|*[!0-9]*)
+    echo "TASK_NUMBER must be a non-negative integer: $n" >&2
+    exit 2
+    ;;
+esac
 
 if [ $# -eq 3 ]; then
   out=$3
@@ -25,11 +31,46 @@ else
 fi
 
 awk -v n="$n" '
-  /^```/ { infence = !infence }
-  !infence && /^#+[ \t]+Task[ \t]+[0-9]+/ {
-    intask = ($0 ~ ("^#+[ \t]+Task[ \t]+" n "([^0-9]|$)"))
+  {
+    # Track fenced code blocks (backticks or tildes, >= 3 chars)
+    if (!infence) {
+      if (match($0, /^[ \t]*(`{3,}|~{3,})/)) {
+        fence = substr($0, RSTART, RLENGTH)
+        gsub(/^[ \t]+/, "", fence)
+        fence_char = substr(fence, 1, 1)
+        fence_len = length(fence)
+        infence = 1
+        if (intask) print
+        next
+      }
+    } else {
+      if (match($0, /^[ \t]*(`{3,}|~{3,})[ \t]*$/)) {
+        line_fence = $0
+        gsub(/^[ \t]+|[ \t]+$/, "", line_fence)
+        if (substr(line_fence, 1, 1) == fence_char && length(line_fence) >= fence_len) {
+          infence = 0
+        }
+      }
+      if (intask) print
+      next
+    }
+
+    # Outside code fences: check ATX headings
+    if (match($0, /^#+[ \t]+/)) {
+      hashes = substr($0, 1, RLENGTH)
+      gsub(/[ \t]+$/, "", hashes)
+      level = length(hashes)
+      if (intask && level <= task_level) {
+        intask = 0
+      }
+      if (!intask && $0 ~ ("^#+[ \t]+Task[ \t]+" n "([^0-9]|$)")) {
+        intask = 1
+        task_level = level
+      }
+    }
+
+    if (intask) print
   }
-  intask { print }
 ' "$plan" > "$out"
 
 if [ ! -s "$out" ]; then

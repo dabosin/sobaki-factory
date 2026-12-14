@@ -46,5 +46,5 @@ Propose a list and wait for the user to confirm or edit it:
    - **Links:** `spec.md`, `plan.md`, ADRs added.
    - The attribution line the environment asks for, if any.
 3. `gh pr create` with that body. Never pass flags that merge or enable auto-merge.
-4. In `status.md`: stage `pr-open`, the PR URL, the date.
+4. In `status.md`: set stage to `pr-open`, record the PR URL and date, then commit (`"Update <feature> status: PR open"`) and push so the branch is clean and the PR reflects `pr-open`.
 5. Tell the user the PR link and anything left open. The flow ends here.
