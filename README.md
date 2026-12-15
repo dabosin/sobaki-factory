@@ -1,8 +1,8 @@
 # sobaki-factory
 
-> **Experimental (v0.1).** I use this daily and it changes often. Expect breaking changes until 1.0.
+> **Experimental (v0.2).** I use this daily and it changes often. Expect breaking changes until 1.0.
 
-A delivery flow for coding agents (Claude Code and Cursor): **spec → UI prototype → plan → build → verify → PR with screenshots.**
+A delivery flow for coding agents (Claude Code, Cursor and Antigravity): **spec → UI prototype → plan → build → verify → PR with screenshots.**
 
 You approve the spec and a clickable prototype *before* any real code is written, so a wrong idea costs a prototype tweak, not a rewrite.
 
@@ -33,7 +33,7 @@ Each feature gets a folder, `docs/delivery/YYYY-MM-DD-<feature>/`, with `spec.md
 Pick one:
 
 ```bash
-# Claude Code and Cursor, via the skills CLI
+# Claude Code, Cursor and Antigravity, via the skills CLI
 npx skills add dabosin/sobaki-factory
 ```
 
@@ -41,6 +41,11 @@ npx skills add dabosin/sobaki-factory
 # Claude Code plugin
 /plugin marketplace add dabosin/sobaki-factory
 /plugin install sobaki-factory@sobaki-factory
+```
+
+```bash
+# Antigravity plugin (not tested yet)
+agy plugin install https://github.com/dabosin/sobaki-factory
 ```
 
 Then, in a repo: `/sobaki-factory` or "use sobaki-factory". It never starts on its own.

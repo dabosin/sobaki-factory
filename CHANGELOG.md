@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-15
+
+- Antigravity support: `.antigravity-plugin/plugin.json` for `agy plugin install`, and `references/antigravity-tools.md`, which maps skills, subagents, todos and worktrees to Antigravity's tools. The skills CLI already installs it for Antigravity. Not yet tested in a real Antigravity session.
+- "Invoke a skill" now also means "read its `SKILL.md`" in tools without a skill-loading tool.
+- Fixes since 0.1.0: setup/finish ordering, task-brief parsing, reviewer template.
+
 ## 0.1.0 — 2026-12-09
 
 First public version. Experimental.

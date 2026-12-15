@@ -9,7 +9,7 @@ description: sobaki-factory stage - UI prototype the user approves before the pl
 
 Show the user the UI before any real code is written, so wrong ideas, gaps in the spec and forgotten states come out while they are cheap to fix. The prototype is a throwaway reference: the build re-creates it properly with tests. It never grows into product code.
 
-Use the `impeccable` skill for all design work in this stage (setup, `shape`, `generate`/`live`, `critique`). If `impeccable` is not installed, say so and use `frontend-design` instead.
+Use the `impeccable` skill (invoke it, or read its `SKILL.md` where the tool has no skill-loading tool) for all design work in this stage (setup, `shape`, `generate`/`live`, `critique`). If `impeccable` is not installed, say so and use `frontend-design` instead.
 
 ## 1. Load the design context
 

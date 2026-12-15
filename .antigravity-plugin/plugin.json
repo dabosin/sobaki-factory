@@ -1,0 +1,18 @@
+{
+  "name": "sobaki-factory",
+  "displayName": "sobaki-factory",
+  "version": "0.2.0",
+  "description": "Delivery flow for coding agents: spec, UI prototype, plan, build, verify, PR with screenshots",
+  "suggestedPrompts": [
+    "Use sobaki-factory to build a new feature",
+    "Use sobaki-factory to fix this bug"
+  ],
+  "category": "Developer Tools",
+  "keywords": ["skills", "workflow", "spec", "prototype", "tdd", "pull-request"],
+  "author": {
+    "name": "Maks Dabosin"
+  },
+  "homepage": "https://github.com/dabosin/sobaki-factory",
+  "repository": "https://github.com/dabosin/sobaki-factory",
+  "license": "MIT"
+}

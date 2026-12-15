@@ -19,6 +19,7 @@ Run this flow only when the user asks for it (`/sobaki-factory`, "use sobaki-fac
 - **Never merge.** The flow ends with an open PR. Never merge it, enable auto-merge or push to the main branch.
 - **Keep `status.md` current.** Update it at every stage change, gate decision and choice. A new session must be able to resume from it alone.
 - **User instructions win.** The project's AGENTS.md / CLAUDE.md and the user's direct requests override any stage file.
+- **"Invoke a skill" works in every tool.** Where the tool has a skill-loading tool (Claude Code, Cursor), use it. Where it doesn't, read that skill's `SKILL.md` by path and follow it. **In Antigravity**, read `references/antigravity-tools.md` once at the start: it maps skills, subagents and todos to Antigravity's tools.
 
 ## Start
 
