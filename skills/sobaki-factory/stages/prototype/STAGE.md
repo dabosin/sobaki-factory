@@ -43,7 +43,7 @@ Use the `impeccable` skill (invoke it, or read its `SKILL.md` where the tool has
 
 ## 5. Save the approved design
 
-1. Take screenshots of every screen and key state at desktop (1440×900) and mobile (390×844) width into `docs/delivery/<feature>/screenshots/prototype/`, named `<screen>-<state>-<desktop|mobile>.png`. Use the Playwright CLI, for example:
+1. Take screenshots of every screen and key state at desktop (1440×900) and mobile (390×844) width into `docs/delivery/<feature>/screenshots/prototype/`, named `<screen>-<state>-<desktop|mobile>.png`. Open the prototype on the dev-server URL recorded in `status.md` (in a worktree, often not the default port). Use the Playwright CLI, for example:
    ```bash
    npx playwright screenshot --viewport-size=1440,900 --full-page "<url>" docs/delivery/<feature>/screenshots/prototype/<screen>-<state>-desktop.png
    ```

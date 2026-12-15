@@ -37,9 +37,9 @@ If a bug fix or small change turns out to need decisions or new UI, stop and off
 
 ## Setup (all tracks)
 
-1. Make the isolated workspace: read `stages/using-git-worktrees/STAGE.md` and follow it. If the user declines a worktree, still create a feature branch; never work on the main branch. Everything after this (spec, prototype, plan, code, screenshots) is committed on the feature branch, so the PR carries it.
+1. Choose the workspace, branch or worktree: read `stages/using-git-worktrees/STAGE.md` and follow it. It uses the project's default (`sobaki-factory workspace: branch | worktree` in AGENTS.md) or asks. Either way the feature gets its own branch; never work on the main branch. Everything after this (spec, prototype, plan, code, screenshots) is committed on the feature branch, so the PR carries it.
 2. Inside that workspace, make the feature folder `docs/delivery/YYYY-MM-DD-<short-feature-name>/` (today's date, kebab-case name).
-3. Copy `templates/status.md` into it and fill in the track, request, and the branch / worktree path from step 1.
+3. Copy `templates/status.md` into it and fill in the track, request, and the workspace from step 1 (branch or worktree, its path, and the dev-server port in a worktree). Later stages read the path and port from there.
 
 ## Feature track
 

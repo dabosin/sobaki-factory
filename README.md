@@ -1,6 +1,6 @@
 # sobaki-factory
 
-> **Experimental (v0.2).** I use this daily and it changes often. Expect breaking changes until 1.0.
+> **Experimental (v0.3).** I use this daily and it changes often. Expect breaking changes until 1.0.
 
 A delivery flow for coding agents (Claude Code, Cursor and Antigravity): **spec → UI prototype → plan → build → verify → PR with screenshots.**
 
@@ -49,6 +49,8 @@ agy plugin install https://github.com/dabosin/sobaki-factory
 ```
 
 Then, in a repo: `/sobaki-factory` or "use sobaki-factory". It never starts on its own.
+
+Each feature gets its own branch, either in your current folder or in a separate worktree folder. To skip that question, add one line to your project's AGENTS.md: `sobaki-factory workspace: branch` (or `worktree`).
 
 ### Works best with
 

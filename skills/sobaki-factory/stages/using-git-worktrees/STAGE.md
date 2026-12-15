@@ -13,7 +13,12 @@ Ensure work happens in an isolated workspace. Prefer your platform's native work
 
 **Core principle:** Detect existing isolation first. Then use native tools. Then fall back to git. Never fight the harness.
 
-**Announce at start:** "I'm using the using-git-worktrees skill to set up an isolated workspace."
+**Announce at start:** "Setup stage: choosing where this feature's branch lives."
+
+This stage supports two workspaces. Both put the feature on its own branch; never work on the main branch.
+
+- **Branch:** a new branch in the current folder. Simplest for one feature at a time.
+- **Worktree:** a new branch checked out in a second folder (`.worktrees/<branch>`). The user's main folder stays as it is, so they can keep working there or run several features at once.
 
 ## Step 0: Detect Existing Isolation
 
@@ -40,11 +45,22 @@ Report with branch state:
 
 **If `GIT_DIR == GIT_COMMON` (or in a submodule):** You are in a normal repo checkout.
 
-Has the user already indicated their worktree preference in your instructions? If not, ask for consent before creating a worktree:
+**Choose the workspace.** In this order:
 
-> "Would you like me to set up an isolated worktree? It protects your current branch from changes."
+1. **Project default.** If the project's AGENTS.md / CLAUDE.md has a line like `sobaki-factory workspace: branch` or `sobaki-factory workspace: worktree`, use it without asking. Older wording counts too ("always use worktrees", "never use worktrees").
+2. **Otherwise ask**, with the current state filled in:
 
-Honor any existing declared preference without asking. If the user declines consent, work in place and skip to Step 2.
+   > "Where should this feature's branch live?
+   > - **Branch:** switch this folder to `<branch>`. Simplest; your uncommitted changes come along.
+   > - **Worktree:** a second folder, `.worktrees/<branch>`; this folder stays on `<current branch>`. Needs its own dependencies, env files and dev-server port.
+   >
+   > To skip this question next time, add `sobaki-factory workspace: branch` (or `worktree`) to AGENTS.md."
+
+**Uncommitted changes.** Run `git status --porcelain` first. If there are changes, list the files in the question. With a branch they come along. With a worktree they stay behind, because a worktree starts from the last commit: offer to (a) commit them on the current branch first, (b) carry them over (`git stash push -u`, create the worktree, then `git stash pop` inside it), or (c) leave them where they are.
+
+**Branch:** `git switch -c <branch>`, then skip to Step 3 (the folder is already set up). **Worktree:** go on to Step 1.
+
+Use the branch name `feat/<short-name>` for features, `fix/<short-name>` for bug fixes and `chore/<short-name>` for small changes, unless the project names branches differently.
 
 ## Step 1: Create Isolated Workspace
 
@@ -52,7 +68,7 @@ Honor any existing declared preference without asking. If the user declines cons
 
 ### 1a. Native Worktree Tools (preferred)
 
-The user has asked for an isolated workspace (Step 0 consent). Do you already have a way to create a worktree? It might be a tool with a name like `EnterWorktree`, `WorktreeCreate`, a `/worktree` command, or a `--worktree` flag. If you do, use it and skip to Step 2.
+The user chose a worktree (Step 0). Do you already have a way to create a worktree? It might be a tool with a name like `EnterWorktree`, `WorktreeCreate`, a `/worktree` command, or a `--worktree` flag. If you do, use it and skip to Step 2.
 
 Native tools handle directory placement, branch creation, and cleanup automatically. Using `git worktree add` when you have a native tool creates phantom state your harness can't see or manage.
 
@@ -101,24 +117,38 @@ cd "$path"
 
 **Sandbox fallback:** If `git worktree add` fails with a permission error (sandbox denial), tell the user the sandbox blocked worktree creation and you're working in the current directory instead. Then run setup and baseline tests in place.
 
-## Step 2: Project Setup
+## Step 2: Project Setup (worktree only)
 
-Auto-detect and run appropriate setup:
+A new worktree has only the tracked files. Set it up so the app runs there.
+
+**Dependencies.** Install with the package manager the lockfile shows; don't guess:
+
+| Lockfile | Command |
+|---|---|
+| `pnpm-lock.yaml` | `pnpm install --frozen-lockfile` |
+| `yarn.lock` | `yarn install --frozen-lockfile` (Yarn 2+: `yarn install --immutable`) |
+| `bun.lockb` / `bun.lock` | `bun install --frozen-lockfile` |
+| `package-lock.json` | `npm ci` |
+| `uv.lock` | `uv sync` |
+| `poetry.lock` | `poetry install` |
+| `requirements.txt` | `pip install -r requirements.txt` (in the project's virtualenv) |
+| `Cargo.lock` / `Cargo.toml` | `cargo build` |
+| `go.sum` / `go.mod` | `go mod download` |
+
+If the project's README or AGENTS.md gives its own setup command, use that instead.
+
+**Env and other ignored files.** List the ignored files the app needs that git didn't copy:
 
 ```bash
-# Node.js
-if [ -f package.json ]; then npm install; fi
-
-# Rust
-if [ -f Cargo.toml ]; then cargo build; fi
-
-# Python
-if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-if [ -f pyproject.toml ]; then poetry install; fi
-
-# Go
-if [ -f go.mod ]; then go mod download; fi
+git -C "<main folder>" ls-files --others --ignored --exclude-standard \
+  | grep -E '(^|/)\.env($|\.)|(^|/)\.dev\.vars$' | grep -v node_modules
 ```
+
+Show the list and ask before copying: "Copy these into the worktree? `<files>`". Copy only what the user approves, never print their contents, and never commit them.
+
+**Database.** Check how the app reaches its dev database (env files, `docker-compose.yml`, ORM config). Tell the user in one line: "This worktree uses the same dev database as your main folder" (or names the separate one if the project sets one up per worktree). If the plan includes migrations, warn that running them here changes the shared database too, and ask before running any.
+
+**Dev server port.** The main folder's dev server may already use the default port. Pick a free one (for example `lsof -i :3000` to check, then try 3001, 3002…) and start the server with it (`PORT=<port>`, `--port <port>` or the framework's own flag). Record the port in `status.md`, so the prototype and finish stages open the right URL.
 
 ## Step 3: Verify Clean Baseline
 
@@ -156,7 +186,10 @@ Ready to implement <feature-name>
 | Directory not ignored | Add to .gitignore + commit |
 | Permission error on create | Sandbox fallback, work in place |
 | Tests fail during baseline | Report failures + ask |
-| No package.json/Cargo.toml | Skip dependency install |
+| Project default in AGENTS.md | Use it, don't ask (Step 0) |
+| Uncommitted changes + worktree | Offer commit / carry over / leave (Step 0) |
+| Worktree created | Install with lockfile's tool, offer env copy, note shared DB, free port (Step 2) |
+| No lockfile or manifest | Skip dependency install |
 
 ## Common Mistakes
 

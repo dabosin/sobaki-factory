@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-15
+
+- Setup asks plainly: **branch** (this folder) or **worktree** (a second folder), with the trade-off of each. A project can set its default in AGENTS.md (`sobaki-factory workspace: branch` or `worktree`) and skip the question.
+- Uncommitted changes are listed before a worktree is made, with the choice to commit them, carry them over or leave them.
+- Worktree setup installs with the package manager the lockfile shows, offers to copy ignored env files, says whether the dev database is shared (and asks before migrations), and picks a free dev-server port.
+- `status.md` records the workspace, branch, path and dev-server URL; the prototype and finish screenshots use that URL.
+- The setup stage no longer calls itself a "skill".
+
 ## 0.2.0 — 2026-12-15
 
 - Antigravity support: `.antigravity-plugin/plugin.json` for `agy plugin install`, and `references/antigravity-tools.md`, which maps skills, subagents, todos and worktrees to Antigravity's tools. The skills CLI already installs it for Antigravity. Not yet tested in a real Antigravity session.

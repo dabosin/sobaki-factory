@@ -27,7 +27,7 @@ Propose a list and wait for the user to confirm or edit it:
 
 ## 3. Take the screenshots
 
-1. Run the app from the feature branch with realistic data (the project's seed or test data; never production data).
+1. Run the app from the feature branch with realistic data (the project's seed or test data; never production data). Run it in the workspace path and on the dev-server URL recorded in `status.md`; in a worktree that is often not the default port.
 2. Capture each agreed item with the Playwright CLI into `docs/delivery/<feature>/screenshots/final/`, using the same names as the prototype screenshots:
    ```bash
    npx playwright screenshot --viewport-size=1440,900 --full-page "<url>" docs/delivery/<feature>/screenshots/final/<screen>-<state>-desktop.png

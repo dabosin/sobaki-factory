@@ -2,7 +2,10 @@
 
 - **Track:** feature | bug fix | small change
 - **Request:** <the user's request, one or two lines>
-- **Branch / worktree:** <branch> at <path>
+- **Workspace:** branch | worktree
+- **Branch:** <branch>
+- **Path:** <folder the work happens in>
+- **Dev server:** <url, e.g. http://localhost:3001>
 - **Stage:** setup | spec | prototype | plan | build-mode | build | verify | cross-model-review | finish | pr-open | abandoned
 - **Build mode:** subagent-driven | inline | (not chosen yet)
 - **Cross-model review:** off
