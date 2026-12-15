@@ -1,6 +1,5 @@
 ---
-name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+stage: writing-plans
 ---
 
 > **sobaki-factory stage.** The sobaki-factory router runs this file; it is not a standalone skill. `sobaki:<name>` means the stage file `stages/<name>/STAGE.md` in the sobaki-factory skill folder: read it by path. Copied from obra/superpowers 6.1.1 (MIT, see `stages/LICENSE-superpowers`) and adapted. When this stage is done, return to the router (`SKILL.md`).
@@ -13,9 +12,9 @@ Write comprehensive implementation plans assuming the engineer has zero context 
 
 Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
 
-**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
+**Announce at start:** "Plan stage: writing the implementation plan."
 
-**Context:** If working in an isolated worktree, it should have been created via the `sobaki:using-git-worktrees` skill at execution time.
+**Context:** If working in an isolated worktree, the setup stage (`sobaki:using-git-worktrees`) created it; its path is in `status.md`.
 
 **Save plans to:** `plan.md` in the feature folder the router gave you (`docs/delivery/YYYY-MM-DD-<feature>/plan.md`).
 
@@ -61,7 +60,7 @@ independently testable deliverable.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use sobaki:subagent-driven-development or sobaki:executing-plans (the build mode recorded in status.md) to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> Built with sobaki-factory. Build mode: see `status.md` in this folder. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
 

@@ -1,6 +1,5 @@
 ---
-name: subagent-driven-development
-description: Use when executing implementation plans with independent tasks in the current session
+stage: subagent-driven-development
 ---
 
 > **sobaki-factory stage.** The sobaki-factory router runs this file; it is not a standalone skill. `sobaki:<name>` means the stage file `stages/<name>/STAGE.md` in the sobaki-factory skill folder: read it by path. Copied from obra/superpowers 6.1.1 (MIT, see `stages/LICENSE-superpowers`) and adapted. When this stage is done, return to the router (`SKILL.md`).
@@ -18,7 +17,7 @@ ledger and the tool results carry the record.
 
 **When this stage runs:** the user chose the subagent-driven build mode. When all tasks and the final review are done, update `status.md` (build done) and return to the sobaki-factory router; do not merge, push or open a PR from here.
 
-**Continuous execution:** Do not pause to check in with your human partner between tasks. Execute all tasks from the plan without stopping. The only reasons to stop are: BLOCKED status you cannot resolve, ambiguity that genuinely prevents progress, or all tasks complete. "Should I continue?" prompts and progress summaries waste their time — they asked you to execute the plan, so execute it.
+**Continuous execution:** Do not pause to check in with the user between tasks. Execute all tasks from the plan without stopping. The only reasons to stop are: BLOCKED status you cannot resolve, ambiguity that genuinely prevents progress, or all tasks complete. "Should I continue?" prompts and progress summaries waste their time — they asked you to execute the plan, so execute it.
 
 ## When to Use
 
@@ -94,7 +93,7 @@ Before dispatching Task 1, scan the plan once for conflicts:
 - anything the plan explicitly mandates that the review rubric treats as a
   defect (a test that asserts nothing, verbatim duplication of a logic block)
 
-Present everything you find to your human partner as one batched question —
+Present everything you find to the user as one batched question —
 each finding beside the plan text that mandates it, asking which governs —
 before execution begins, not one interrupt per discovery mid-plan. If the
 scan is clean, proceed without comment. The review loop remains the net for
@@ -137,7 +136,7 @@ that implementer. Single-file mechanical fixes also take the cheapest tier.
 
 Implementer subagents report one of four statuses. Handle each appropriately:
 
-**DONE:** Generate the review package (`scripts/review-package BASE HEAD`, from this skill's directory — it prints the unique file path it wrote; BASE is the commit you recorded before dispatching the implementer — never `HEAD~1`, which silently drops all but the last commit of a multi-commit task), then dispatch the task reviewer with the printed path.
+**DONE:** Generate the review package (`scripts/review-package BASE HEAD`, from this stage's folder — it prints the unique file path it wrote; BASE is the commit you recorded before dispatching the implementer — never `HEAD~1`, which silently drops all but the last commit of a multi-commit task), then dispatch the task reviewer with the printed path.
 
 **DONE_WITH_CONCERNS:** The implementer completed the work but flagged doubts. Read the concerns before proceeding. If the concerns are about correctness or scope, address them before review. If they're observations (e.g., "this file is getting large"), note them and proceed to review.
 
@@ -182,7 +181,7 @@ final whole-branch review. When you fill a reviewer template:
   Y"). The reviewer's template already carries the process rules (YAGNI,
   test hygiene, review method) — the constraints block is for what THIS
   project's spec demands.
-- Hand the reviewer its diff as a file: run this skill's
+- Hand the reviewer its diff as a file: run this stage's
   `scripts/review-package BASE HEAD` and pass the reviewer the file path
   it prints (or, without bash: `git log --oneline`, `git diff --stat`,
   and `git diff -U10` for the range, redirected to one uniquely named
@@ -226,7 +225,7 @@ Everything you paste into a dispatch prompt — and everything a subagent
 prints back — stays resident in your context for the rest of the session
 and is re-read on every later turn. Hand artifacts over as files:
 
-- **Task brief:** before dispatching an implementer, run this skill's
+- **Task brief:** before dispatching an implementer, run this stage's
   `scripts/task-brief PLAN_FILE N` — it extracts the task's full text to a
   uniquely named file and prints the path. Compose the dispatch so the
   brief stays the single source of requirements. Your dispatch should
@@ -254,7 +253,7 @@ controllers that lost their place have re-dispatched entire completed task
 sequences — the single most expensive failure observed. Track progress in
 a ledger file, not only in todos.
 
-- At skill start, check for a ledger:
+- At stage start, check for a ledger:
   `cat "$(git rev-parse --show-toplevel)/.sobaki/sdd/progress.md"`. Tasks listed there
   as complete are DONE — do not re-dispatch them; resume at the first task
   not marked complete.
@@ -409,9 +408,9 @@ Done!
 
 ## Integration
 
-**Required workflow skills:**
+**Related stages:**
 - **sobaki:using-git-worktrees** - Ensures isolated workspace (creates one or verifies existing)
-- **sobaki:writing-plans** - Creates the plan this skill executes
+- **sobaki:writing-plans** - Creates the plan this stage executes
 - **sobaki:requesting-code-review** - Code review template for the final whole-branch review
 - **the sobaki-factory router (it runs the next stage)** - Complete development after all tasks
 

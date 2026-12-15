@@ -1,6 +1,5 @@
 ---
-name: executing-plans
-description: Use when you have a written implementation plan to execute in a separate session with review checkpoints
+stage: executing-plans
 ---
 
 > **sobaki-factory stage.** The sobaki-factory router runs this file; it is not a standalone skill. `sobaki:<name>` means the stage file `stages/<name>/STAGE.md` in the sobaki-factory skill folder: read it by path. Copied from obra/superpowers 6.1.1 (MIT, see `stages/LICENSE-superpowers`) and adapted. When this stage is done, return to the router (`SKILL.md`).
@@ -11,7 +10,7 @@ description: Use when you have a written implementation plan to execute in a sep
 
 Load plan, review critically, execute all tasks, report when complete.
 
-**Announce at start:** "I'm using the executing-plans skill to implement this plan."
+**Announce at start:** "Build stage (inline): working through the plan."
 
 **When this stage runs:** the user chose the inline build mode, or the tool has no subagents (the router says so to the user). Work in the worktree the router set up.
 
@@ -20,7 +19,7 @@ Load plan, review critically, execute all tasks, report when complete.
 ### Step 1: Load and Review Plan
 1. Read plan file
 2. Review critically - identify any questions or concerns about the plan
-3. If concerns: Raise them with your human partner before starting
+3. If concerns: Raise them with the user before starting
 4. If no concerns: Create todos for the plan items and proceed
 
 ### Step 2: Execute Tasks
@@ -59,13 +58,13 @@ After all tasks complete and verified:
 - Review plan critically first
 - Follow plan steps exactly
 - Don't skip verifications
-- Reference skills when plan says to
+- Read the stages or skills the plan names, when it names them
 - Stop when blocked, don't guess
 - Never start implementation on main/master branch without explicit user consent
 
 ## Integration
 
-**Required workflow skills:**
+**Related stages:**
 - **sobaki:using-git-worktrees** - Ensures isolated workspace (creates one or verifies existing)
-- **sobaki:writing-plans** - Creates the plan this skill executes
+- **sobaki:writing-plans** - Creates the plan this stage executes
 - **the sobaki-factory router (it runs the next stage)** - Complete development after all tasks

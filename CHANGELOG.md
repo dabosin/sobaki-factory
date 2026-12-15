@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-12-15
+
+- Stages call themselves stages, not skills: the plan and inline-build stages open with "Plan stage…" / "Build stage (inline)…", and cross-references say "stage".
+- `plan.md` no longer starts with superpowers' "REQUIRED SUB-SKILL" line; it says the plan was built with sobaki-factory and points to `status.md` for the build mode.
+- Stage files drop the skill-style `name` / `description` frontmatter (only `stage: <name>`), so nothing mistakes them for installable skills.
+- "your human partner" (superpowers' wording) is now "the user".
+
 ## 0.3.0 — 2026-12-15
 
 - Setup asks plainly: **branch** (this folder) or **worktree** (a second folder), with the trade-off of each. A project can set its default in AGENTS.md (`sobaki-factory workspace: branch` or `worktree`) and skip the question.

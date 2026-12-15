@@ -1,6 +1,5 @@
 ---
-name: systematic-debugging
-description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+stage: systematic-debugging
 ---
 
 > **sobaki-factory stage.** The sobaki-factory router runs this file; it is not a standalone skill. `sobaki:<name>` means the stage file `stages/<name>/STAGE.md` in the sobaki-factory skill folder: read it by path. Copied from obra/superpowers 6.1.1 (MIT, see `stages/LICENSE-superpowers`) and adapted. When this stage is done, return to the router (`SKILL.md`).
@@ -178,7 +177,7 @@ You MUST complete each phase before proceeding to the next.
    - Automated test if possible
    - One-off test script if no framework
    - MUST have before fixing
-   - Use the `sobaki:test-driven-development` skill for writing proper failing tests
+   - Use the `sobaki:test-driven-development` stage for writing proper failing tests
 
 2. **Implement Single Fix**
    - Address the root cause identified
@@ -210,7 +209,7 @@ You MUST complete each phase before proceeding to the next.
    - Are we "sticking with it through sheer inertia"?
    - Should we refactor architecture vs. continue fixing symptoms?
 
-   **Discuss with your human partner before attempting more fixes**
+   **Discuss with the user before attempting more fixes**
 
    This is NOT a failed hypothesis - this is a wrong architecture.
 
@@ -233,7 +232,7 @@ If you catch yourself thinking:
 
 **If 3+ fixes failed:** Question the architecture (see Phase 4.5)
 
-## your human partner's Signals You're Doing It Wrong
+## Signs from the user that you're doing it wrong
 
 **Watch for these redirections:**
 - "Is that not happening?" - You assumed without verifying
@@ -285,7 +284,7 @@ These techniques are part of systematic debugging and available in this director
 - **`defense-in-depth.md`** - Add validation at multiple layers after finding root cause
 - **`condition-based-waiting.md`** - Replace arbitrary timeouts with condition polling
 
-**Related skills:**
+**Related stages:**
 - **sobaki:test-driven-development** - For creating failing test case (Phase 4, Step 1)
 - **sobaki:verification-before-completion** - Verify fix worked before claiming success
 

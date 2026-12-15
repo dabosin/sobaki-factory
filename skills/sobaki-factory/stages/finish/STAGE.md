@@ -1,6 +1,5 @@
 ---
-name: finish
-description: sobaki-factory stage - remove prototype, screenshots, open PR
+stage: finish
 ---
 
 > **sobaki-factory stage.** The sobaki-factory router runs this file; it is not a standalone skill. When this stage is done, return to the router (`SKILL.md`).

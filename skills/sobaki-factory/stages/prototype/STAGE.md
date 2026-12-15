@@ -1,6 +1,5 @@
 ---
-name: prototype
-description: sobaki-factory stage - UI prototype the user approves before the plan
+stage: prototype
 ---
 
 > **sobaki-factory stage.** The sobaki-factory router runs this file; it is not a standalone skill. When this stage is done, return to the router (`SKILL.md`).

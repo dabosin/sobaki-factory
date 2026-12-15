@@ -1,7 +1,7 @@
 {
   "name": "sobaki-factory",
   "displayName": "sobaki-factory",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Delivery flow for coding agents: spec, UI prototype, plan, build, verify, PR with screenshots",
   "suggestedPrompts": [
     "Use sobaki-factory to build a new feature",

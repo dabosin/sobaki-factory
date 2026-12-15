@@ -1,6 +1,5 @@
 ---
-name: cross-model-review
-description: sobaki-factory stage - review by another vendor's model (not set up)
+stage: cross-model-review
 ---
 
 > **sobaki-factory stage.** The sobaki-factory router runs this file; it is not a standalone skill. When this stage is done, return to the router (`SKILL.md`).
